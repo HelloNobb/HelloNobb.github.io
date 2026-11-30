@@ -6,7 +6,6 @@ cover: /assets/projects/turtle/cover.png
 clip: /assets/projects/turtle/clip.mp4          # 플릭 조작 영상 (PORTFOLIO 카드 + 상세 상단 자동재생)
 clip_poster: /assets/projects/turtle/clip-poster.jpg
 clip_bg: "#0f3438"                               # PORTFOLIO 카드 양옆 여백 색 (물 색)
-cover_class: phone                               # 세로 영상이라 상세 상단 320px
 summary: "아기 거북이로 바다를 탐험해 조력자를 모아 엄마 거북이를 구하는 수중 하이브리드 캐주얼 2D 게임"
 kind: "모바일 2D 게임"
 period: "2026.05 ~ 06"
@@ -52,8 +51,8 @@ links:
 | CPU 프레임 시간 | 54.47ms (약 18FPS) | 12.33ms (약 81FPS) |
 
 <div class="gallery compare">
-  <figure><a href="/assets/projects/turtle/profiler_before.webp" target="_blank" rel="noopener">{% include img.html src="/assets/projects/turtle/profiler_before.webp" alt="최적화 전 Profiler" %}</a><figcaption>최적화 전: 물고기 500마리, CPU 54.47ms. <code>Physics2D.FindNewContacts</code> 23.11ms</figcaption></figure>
-  <figure><a href="/assets/projects/turtle/profiler_after.webp" target="_blank" rel="noopener">{% include img.html src="/assets/projects/turtle/profiler_after.webp" alt="최적화 후 Profiler" %}</a><figcaption>최적화 후: CPU 12.33ms, 게임 코드(PlayerLoop) 2.08ms</figcaption></figure>
+  <figure><a href="/assets/projects/turtle/profiler_before.webp">{% include img.html src="/assets/projects/turtle/profiler_before.webp" alt="최적화 전 Profiler" %}</a><figcaption>최적화 전: 물고기 500마리, CPU 54.47ms. <code>Physics2D.FindNewContacts</code> 23.11ms</figcaption></figure>
+  <figure><a href="/assets/projects/turtle/profiler_after.webp">{% include img.html src="/assets/projects/turtle/profiler_after.webp" alt="최적화 후 Profiler" %}</a><figcaption>최적화 후: CPU 12.33ms, 게임 코드(PlayerLoop) 2.08ms</figcaption></figure>
 </div>
 
 #### 2. 버튼 없이 한 동작에서 의도를 읽는 조작

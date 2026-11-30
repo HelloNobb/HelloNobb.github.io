@@ -133,7 +133,7 @@ team: "2인"                     # 개요: 인원
 role: "담당 역할"                # 개요: 내 역할
 stack: ["Unity 6", "C#"]        # 개요: 기술 스택 → 칩으로 표시
 stack_short: [...]              # (선택) 목록 카드에서만 줄여 보여줄 스택 (뒤에 … 붙음)
-gallery:                        # (선택) 상세 페이지 위쪽 2열 이미지
+gallery:                        # (선택) 상세 페이지 왼쪽 열에 세로로 작게 쌓이는 이미지 (스크롤해도 따라옴, 클릭하면 페이지 안에서 크게, Esc로 닫힘). 성과 근거 이미지는 본문에 그대로
   - src: /assets/projects/turtle/x.webp
     caption: "설명"
 links:                          # 비워두면 버튼이 안 보임
@@ -192,7 +192,7 @@ links:                          # 비워두면 버튼이 안 보임
 | 프로젝트 이미지 | `assets/projects/<이름>/` | 파일 넣고 front matter나 본문에 경로 |
 | 본문 중간 이미지 | 프로젝트 `.md` 본문 | `{% include img.html src="/assets/projects/<이름>/파일.webp" alt="설명" %}` |
 | 이미지 캡션 | 프로젝트 `.md` 본문 | 이미지 다음 줄에 문장, 그 다음 줄에 `{: .caption}` |
-| 자동재생 영상 | `assets/projects/<이름>/clip.mp4` | front matter에 `clip: /assets/projects/<이름>/clip.mp4`. PORTFOLIO 카드 썸네일과 상세 상단에서 움직임. 세로 영상이면 `cover_class: phone` 추가 |
+| 자동재생 영상 | `assets/projects/<이름>/clip.mp4` | front matter에 `clip: /assets/projects/<이름>/clip.mp4`. PORTFOLIO 카드 썸네일과 상세 왼쪽 열 맨 위에서 움직임 |
 | 기술 스택 칩 | 프로젝트 `stack:` / `resume.md` | 이력서: `{% include chips.html list="Unity 6|C#" %}` |
 | 메뉴 이름 | `_layouts/default.html` | `<nav>` 안 About / Resume / Portfolio / Lab |
 | 개요 라벨 ("종류", "내 역할") | `_includes/project-meta.html` | |

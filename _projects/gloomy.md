@@ -3,11 +3,15 @@ title: "Gloomy"
 order: 2                        # 목록·세부 메뉴 순서 (작을수록 앞)
 date: 2025-01-01
 cover: /assets/projects/gloomy/screenshot.webp
-cover_class: phone                         # 세로 이미지라 상세 상단에서 폭 제한
 clip: /assets/projects/gloomy/clip.mp4     # 글루미 눈 깜빡임 영상 (PORTFOLIO 카드 + 상세 상단 자동재생)
 clip_poster: /assets/projects/gloomy/clip-poster.jpg
 clip_bg: "#2b1a2b"                         # PORTFOLIO 카드 양옆 여백 색
 thumb: /assets/projects/gloomy/thumb.png   # 목록(ABOUT, PORTFOLIO)용 썸네일. 없으면 cover 사용
+gallery:                                   # 상세 왼쪽 미디어 열 (clip 아래)
+  - src: /assets/projects/gloomy/dialogue-1.webp
+    caption: 대사 시스템 화면 1
+  - src: /assets/projects/gloomy/dialogue-2.webp
+    caption: 대사 시스템 화면 2
 summary: "인조인간 '글루미'의 눈물로 키운 꽃을 마을에 심어 주민을 '정화'하는 방치형 육성 전략 시뮬레이션 게임"
 kind: "모바일 2D 게임"
 period: "2025.01 ~ 현재"
@@ -101,11 +105,6 @@ saveService.BeforeSave += WriteToState;
   - 배속을 높이거나 오래 접속하지 않았다가 복귀해도 화면이 멈추지 않고, 날짜도 어긋나지 않습니다.
 
 #### 3. 기획 도구와 게임을 잇는 대사 시스템
-
-<div class="gallery compare">
-  <figure><a href="/assets/projects/gloomy/dialogue-1.webp" target="_blank" rel="noopener">{% include img.html src="/assets/projects/gloomy/dialogue-1.webp" alt="대사 시스템 화면 1" %}</a></figure>
-  <figure><a href="/assets/projects/gloomy/dialogue-2.webp" target="_blank" rel="noopener">{% include img.html src="/assets/projects/gloomy/dialogue-2.webp" alt="대사 시스템 화면 2" %}</a></figure>
-</div>
 
 - **문제:** 구버전은 대사 파일 형식이 3종이라 읽는 코드가 4곳에 따로 있었고, 타이핑 연출도 3벌이었습니다. 형식이 서로 맞지 않아 같은 기능 여러 버전으로 구현해야했으며, 기능 하나를 고치려면 여러 곳을 모두 고쳐야 했습니다.
 - **해결:**

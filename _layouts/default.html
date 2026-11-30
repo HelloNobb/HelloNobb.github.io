@@ -28,10 +28,12 @@
         <a href="{{ '/portfolio/' | relative_url }}"{% if page.url == '/portfolio/' or page.collection == 'projects' %} class="active"{% endif %}>Portfolio</a>
         <a href="{{ '/lab/' | relative_url }}"{% if page.url == '/lab/' or page.collection == 'lab' %} class="active"{% endif %}>Lab</a>
       </nav>
-      {% if page.url == '/portfolio/' or page.collection == 'projects' %}
-      {% assign sub_projects = site.projects | sort: "order" %}
+      {% comment %}Sub menu under PORTFOLIO / LAB: one link per project or prototype{% endcomment %}
+      {% if page.url == '/portfolio/' or page.collection == 'projects' %}{% assign sub_items = site.projects | sort: "order" %}
+      {% elsif page.url == '/lab/' or page.collection == 'lab' %}{% assign sub_items = site.lab | sort: "order" %}{% endif %}
+      {% if sub_items %}
       <nav class="sub-nav">
-        {% for p in sub_projects %}<a href="{{ p.url | relative_url }}"{% if page.url == p.url %} class="active"{% endif %}>{{ p.title }}</a>{% endfor %}
+        {% for sub_item in sub_items %}<a href="{{ sub_item.url | relative_url }}"{% if page.url == sub_item.url %} class="active"{% endif %}>{{ sub_item.title }}</a>{% endfor %}
       </nav>
       {% endif %}
     </header>

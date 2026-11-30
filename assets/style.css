@@ -10,6 +10,9 @@
 
 * { box-sizing: border-box; }
 
+/* Screen text scale: every rem size follows this (print keeps the browser default, so resume.pdf is unchanged) */
+@media screen { html { font-size: 15px; } }
+
 /* Reserve the scrollbar so pages of different length line up (no sideways jump between pages) */
 html { scrollbar-gutter: stable; }
 
@@ -17,7 +20,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font: 16px/1.9 Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font: 1rem/1.85 Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   word-break: keep-all;
   overflow-wrap: anywhere;
   -webkit-font-smoothing: antialiased;
@@ -44,7 +47,7 @@ pre, table { display: block; overflow-x: auto; }
 .site-name {
   display: block;
   font-family: var(--display);
-  font-size: clamp(1.6rem, 4.5vw, 2.8rem);
+  font-size: clamp(1.5rem, 4vw, 2.3rem);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: .02em;
@@ -72,7 +75,7 @@ nav a:hover, nav a.active { color: var(--strong); }
 /* Section titles: thin uppercase, like "ABOUT" */
 .section-title, main > h1 {
   margin: 0 0 32px;
-  font-size: 2.1rem;
+  font-size: 1.7rem;
   font-weight: 300;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -91,14 +94,19 @@ main > h2 { margin-top: 48px; font-weight: 500; }
 /* Overview list (About) */
 .overview-item { display: grid; grid-template-columns: 240px 1fr; gap: 32px; align-items: center; padding: 24px 0; color: var(--fg); font-weight: 400; border: 0; border-top: 1px solid var(--line); }
 .overview-item:last-child { border-bottom: 1px solid var(--line); }
-.overview-item h3 { margin: 0 0 4px; font-size: 1.3rem; font-weight: 500; }
+.overview-item h3 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 500; }
 .overview-item:hover h3 { color: var(--accent); }
 .overview-item p { margin: 0; }
 
-/* Project block (Portfolio, detail page) */
-.project { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; padding: 48px 0; border-top: 1px solid var(--line); }
-.section-title + .project { border-top: 0; padding-top: 0; }
-.project h2 { margin: 0 0 8px; font-size: 1.7rem; font-weight: 500; }
+/* Project card (PORTFOLIO): light outline, lifts on hover, whole card is the link */
+.project { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin: 0 0 28px; padding: 32px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .03); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.project:hover { transform: translateY(-4px); border-color: #dcdcdc; box-shadow: 0 14px 32px rgba(0, 0, 0, .08); }
+.project:hover h2 a { color: var(--accent); }
+/* Title link stretched over the card; GitHub/영상 links inside stay clickable above it */
+.project h2 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.project .links a { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .project, .project:hover { transition: none; transform: none; } }
+.project h2 { margin: 0 0 8px; font-size: 1.35rem; font-weight: 500; }
 .year, .muted { color: var(--muted); font-weight: 400; }
 .summary { color: var(--strong); font-weight: 600; margin: 0 0 16px; }
 .meta { display: grid; grid-template-columns: max-content 1fr; gap: 2px 20px; margin: 0; }
@@ -126,16 +134,17 @@ main > h2 { margin-top: 48px; font-weight: 500; }
 .page-head .section-title { margin: 0; }
 
 .project h2 a { color: var(--strong); font-weight: 500; }
-.project-cover { border: 0; }
+.project-cover { border: 0; overflow: hidden; border-radius: 8px; }
+.project h2 a:hover { border-bottom-color: transparent; }
 
 /* Project detail page */
-.project-title { margin: 0 0 12px; font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 500; }
-.tagline { margin: 0 0 16px; font-size: 1.15rem; color: var(--strong); }
+.project-title { margin: 0 0 10px; font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 500; }
+.tagline { margin: 0 0 16px; font-size: 1.05rem; color: var(--strong); }
 .highlights { padding-left: 1.2em; margin: 0 0 16px; }
-.detail-cover { margin: 32px 0 0; }
-.project-detail > h2, .content h2 { margin: 64px 0 20px; padding-top: 28px; border-top: 1px solid var(--line); font-size: 1.5rem; font-weight: 500; }
-.content h3 { margin: 48px 0 0; font-size: 1.1rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-.content h4 { margin: 40px 0 12px; font-size: 1.2rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--strong); }
+/* Detail section titles (개요, 핵심 성과...): light gray bar like the resume, bar text lined up with the body text */
+.project-body > h2, .project-detail > h2, .project-detail .content h2 { margin: 56px 0 16px -12px; padding: 3px 12px; border: 0; border-radius: 4px; background: #f0f0ef; font-size: 1rem; font-weight: 600; line-height: 1.7; }
+.content h3 { margin: 48px 0 0; font-size: 1rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.content h4 { margin: 36px 0 10px; font-size: 1.08rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--strong); }
 .content ul, .content ol { padding-left: 1.3em; }
 .content li > ul, .content li > ol { margin: 2px 0 6px; }
 .content strong { color: var(--strong); }
@@ -168,7 +177,7 @@ blockquote { margin: 16px 0; padding-left: 20px; border-left: 2px solid var(--li
 .slogan { position: relative; margin: 0 0 20px; padding: 0 0 0 34px; border: 0; font-weight: 400; line-height: 1.8; color: var(--strong); }
 .resume-head .slogan { margin: 14px 0 0; }
 .resume-portfolio { margin: 10px 0 0 34px; }
-.about .slogan { font-family: "Noto Serif KR", Georgia, serif; font-size: 1.2rem; }
+.about .slogan { font-family: "Noto Serif KR", Georgia, serif; font-size: 1.1rem; }
 .slogan::before,
 .slogan::after { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 2.8rem; color: #cfcfcf; }
 .slogan::before { content: "\201C"; position: absolute; left: 0; top: -.1em; line-height: 1; }
@@ -211,9 +220,7 @@ main > p.muted { margin: 0 0 8px; }
 }
 
 /* Images inside project write-ups */
-.content img.phone { max-width: 320px; }
 .caption { margin: -8px 0 28px; font-size: .85rem; color: var(--muted); }
-.detail-cover { image-rendering: auto; }
 .overview-item img, .project-cover img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 
 /* Links: icon + small label */
@@ -222,13 +229,6 @@ main > p.muted { margin: 0 0 8px; }
 .icon-link .icon { flex: none; }
 .contact li { margin: 2px 0; }
 
-/* Detail page image gallery (2 columns, click opens the original) */
-.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; max-width: 880px; margin: 32px 0 0; }
-.gallery figure { margin: 0; }
-.gallery a { display: block; border: 0; }
-.gallery img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--line); }
-.gallery figcaption { margin-top: 6px; font-size: .82rem; line-height: 1.5; color: var(--muted); }
-@media (max-width: 480px) { .gallery { grid-template-columns: 1fr; } }
 
 @media screen and (max-width: 760px) {
   .resume-head { grid-template-columns: 1fr; }
@@ -237,14 +237,10 @@ main > p.muted { margin: 0 0 8px; }
 
 /* Explicit list thumbnail (front matter `thumb`): whole image, pixel art kept crisp */
 .overview-item img.thumb, .project-cover img.thumb { object-fit: contain; background: #fff; border: 1px solid var(--line); image-rendering: pixelated; }
-/* Before/after pair inside a write-up: full width, no crop */
-.content .gallery.compare { max-width: none; margin: 24px 0; }
-.content .gallery.compare img { aspect-ratio: auto; object-fit: initial; margin: 0; }
 
 /* Autoplay clips (front matter `clip`, or {% include video.html %} in a write-up) */
 video.clip { display: block; width: 100%; max-width: 880px; height: auto; margin: 32px 0 0; background: #000; }
 .content video.clip { margin: 20px 0; }
-.detail-cover.phone, video.clip.phone { max-width: 320px; }
 /* PORTFOLIO card: clip fills the 16:10 box, a vertical clip is shown whole with dark side bars */
 .project-cover video.clip { margin: 0; max-width: none; aspect-ratio: 16 / 10; object-fit: contain; background: #1a1a1a; }
 .avatar-wrap { margin: 0; }
@@ -318,7 +314,7 @@ main > ul .chips { margin-left: 8px; }
 
 /* Resume page: smaller text and tighter spacing so the PDF fits 2 pages (screen text a bit smaller still, close to the PDF) */
 .resume-page { font-size: .94em; line-height: 1.6; }
-@media screen { .resume-page { font-size: .875em; } }
+@media screen { .resume-page { font-size: 14px; } }
 .resume-page > h2 { margin: 18px 0 6px; padding-top: 10px; font-size: 1.15rem; }
 .resume-page > h3 { margin: 16px 0 0; font-size: 1.1rem; }
 .resume-page > h3 + p { margin: 0; }
@@ -352,3 +348,33 @@ main > ul .chips { margin-left: 8px; }
 .resume-page li > ul { padding-left: 1.4em; }
 /* Education / certificate / activity: bold date, then a gap before the text */
 .resume-dated strong { margin-right: .9em; color: var(--strong); }
+
+/* Project detail: small media column on the left, text on the right */
+.with-media { display: grid; grid-template-columns: 140px 1fr; gap: 40px; align-items: start; }
+.project-body { min-width: 0; }
+/* Stays in view while the write-up scrolls; a tall column scrolls inside itself */
+.project-media { position: sticky; top: 24px; display: grid; gap: 12px; max-height: calc(100vh - 48px); overflow-y: auto; scrollbar-width: none; }
+.project-media:empty { display: none; }
+.project-media figure { margin: 0; }
+.project-media a { display: block; border: 0; }
+.project-media img, .project-media video.clip { width: 100%; max-width: none; margin: 0; border: 1px solid var(--line); border-radius: 6px; cursor: zoom-in; transition: opacity .2s; }
+.project-media img:hover, .project-media video.clip:hover { opacity: .85; }
+.project-media figcaption { margin-top: 4px; font-size: .7rem; line-height: 1.5; color: var(--muted); }
+.with-media:has(.project-media:empty) { grid-template-columns: 1fr; }
+@media (max-width: 760px) {
+  .with-media { grid-template-columns: 1fr; gap: 28px; }
+  .project-media { position: static; max-height: none; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+}
+/* Evidence images kept in the write-up (e.g. Profiler before/after): side by side, uncropped */
+.content .gallery.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+.content .gallery.compare figure { margin: 0; }
+.content .gallery.compare a { display: block; border: 0; }
+.content .gallery.compare img { margin: 0; cursor: zoom-in; }
+.content .gallery.compare figcaption { margin-top: 6px; font-size: .82rem; line-height: 1.5; color: var(--muted); }
+@media (max-width: 480px) { .content .gallery.compare { grid-template-columns: 1fr; } }
+/* In-page viewer (<dialog>): Esc or click closes */
+.lightbox { padding: 0; border: 0; background: transparent; max-width: 92vw; max-height: 92vh; overflow: visible; cursor: zoom-out; }
+.lightbox::backdrop { background: rgba(0, 0, 0, .78); }
+.lightbox img, .lightbox video { width: auto; max-width: 92vw; max-height: 92vh; margin: 0; border-radius: 6px; object-fit: contain; }
+.lightbox[open] { animation: lightbox-in .18s ease-out; }
+@keyframes lightbox-in { from { opacity: 0; transform: scale(.97); } }

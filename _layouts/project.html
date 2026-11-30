@@ -1,27 +1,51 @@
 ---
 layout: default
 ---
-<article class="project-detail">
-  <h1 class="project-title">{{ page.title }}</h1>
-  <p class="tagline">{{ page.summary }}</p>
-  {% if page.highlights %}
-  <ul class="highlights">
-    {% for h in page.highlights %}<li>{{ h | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{% endfor %}
-  </ul>
-  {% endif %}
-  {% if page.clip %}{% include video.html src=page.clip webm=page.clip_webm poster=page.clip_poster class=page.cover_class label=page.title %}{% endif %}
-  {% if page.gallery %}
-  <div class="gallery">
-    {% for g in page.gallery %}<figure><a href="{{ g.src | relative_url }}" target="_blank" rel="noopener">{% include img.html src=g.src alt=g.caption %}</a>{% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</figure>{% endfor %}
-  </div>
-  {% elsif page.clip == nil %}
-  {% capture cover_class %}detail-cover {{ page.cover_class }}{% endcapture %}{% include img.html src=page.cover alt=page.title class=cover_class %}
-  {% endif %}
+<article class="project-detail with-media">
+  {% comment %}Left: every image/clip of the project, small and stacked. Right: title, overview, write-up.{% endcomment %}
+  <aside class="project-media">
+    {%- if page.clip %}{% include video.html src=page.clip webm=page.clip_webm poster=page.clip_poster label=page.title %}{% endif %}
+    {% for g in page.gallery %}<figure><a href="{{ g.src | relative_url }}">{% capture g_alt %}{{ g.caption | markdownify | strip_html | strip }}{% endcapture %}{% include img.html src=g.src alt=g_alt %}</a>{% if g.caption %}<figcaption>{{ g.caption | markdownify | remove: "<p>" | remove: "</p>" | strip }}</figcaption>{% endif %}</figure>{% endfor %}
+    {% if page.clip == nil and page.gallery == nil %}{% capture cover_src %}{% include img.html src=page.cover alt=page.title %}{% endcapture %}{% if cover_src != "" %}<figure><a href="{{ page.cover | relative_url }}">{{ cover_src }}</a></figure>{% endif %}{% endif -%}
+  </aside>
 
-  <h2>개요</h2>
-  {% include project-meta.html p=page full=true %}
+  <div class="project-body">
+    <h1 class="project-title">{{ page.title }}</h1>
+    <p class="tagline">{{ page.summary }}</p>
+    {% if page.highlights %}
+    <ul class="highlights">
+      {% for h in page.highlights %}<li>{{ h | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{% endfor %}
+    </ul>
+    {% endif %}
 
-  <div class="content">
-    {{ content }}
+    <h2>개요</h2>
+    {% include project-meta.html p=page full=true %}
+
+    <div class="content">
+      {{ content }}
+    </div>
   </div>
 </article>
+
+{% comment %}In-page viewer: click a picture or clip to enlarge it, Esc / click to go back. Covers the media column and evidence images in the write-up. Links keep working without JS.{% endcomment %}
+<dialog class="lightbox" id="lightbox" aria-label="크게 보기"></dialog>
+<script>
+(function () {
+  var box = document.getElementById("lightbox");
+  function open(el) { box.replaceChildren(el); box.showModal(); }
+  document.querySelectorAll(".project-media a, .content figure > a").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var img = document.createElement("img");
+      img.src = a.href;
+      img.alt = a.querySelector("img").alt;
+      open(img);
+    });
+  });
+  document.querySelectorAll(".project-media video").forEach(function (v) {
+    v.addEventListener("click", function () { open(v.cloneNode(true)); });
+  });
+  box.addEventListener("click", function () { box.close(); });
+  box.addEventListener("close", function () { box.replaceChildren(); });
+})();
+</script>
