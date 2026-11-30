@@ -195,7 +195,7 @@ main > p.muted { margin: 0 0 8px; }
 /* Print (resume.pdf is generated from /resume/ with these rules) */
 @media print {
   li, p { break-inside: avoid; }
-  @page { margin: 12mm 16mm; }
+  @page { margin: 10mm 16mm; }
   body { font-size: 10.5pt; line-height: 1.6; background: #fff; }
   .wrap { max-width: none; padding: 0; }
   .site-header, footer, .button, main > h1, .page-head { display: none; }
@@ -316,8 +316,9 @@ main > ul .chips { margin-left: 8px; }
   .lab-home { margin-top: 56px; }
 }
 
-/* Resume page: paper width on screen too (A4 minus 16mm side margins) and tighter spacing, so the PDF fits about 2 pages */
-.resume-page { max-width: 178mm; font-size: .94em; line-height: 1.6; }
+/* Resume page: smaller text and tighter spacing so the PDF fits 2 pages (screen text a bit smaller still, close to the PDF) */
+.resume-page { font-size: .94em; line-height: 1.6; }
+@media screen { .resume-page { font-size: .875em; } }
 .resume-page > h2 { margin: 18px 0 6px; padding-top: 10px; font-size: 1.15rem; }
 .resume-page > h3 { margin: 16px 0 0; font-size: 1.1rem; }
 .resume-page > h3 + p { margin: 0; }
@@ -325,7 +326,6 @@ main > ul .chips { margin-left: 8px; }
 .resume-page ul { margin: 2px 0; }
 .resume-page .chip { line-height: 1.4; }
 .resume-page li .chips { vertical-align: baseline; }
-@media print { .resume-page { max-width: none; } }
 
 /* Resume slogan: fits its text, quote marks on both sides at the middle of the lines */
 .resume-head .slogan { display: inline-block; padding: 0 34px; }
@@ -334,10 +334,21 @@ main > ul .chips { margin-left: 8px; }
 .resume-head .slogan::after { right: 0; }
 /* Resume key summary: same breathing room as a project's title block and its list */
 .resume-page .resume-summary { margin-top: 10px; }
-.resume-summary li + li { margin-top: 6px; }
+.resume-summary li + li { margin-top: 3px; }
 /* Resume section titles as a light gray bar (main_class "resume-page heads-bar"), content indented to the bar's text */
 .resume-page.heads-bar { padding-left: 12px; }
 .resume-page.heads-bar > h2, .resume-page.heads-bar > .resume-head, .resume-page.heads-bar > .page-head { margin-left: -12px; }
 .resume-page.heads-bar > h2 { margin-top: 12px; margin-bottom: 6px; padding: 1px 12px; border: 0; border-radius: 4px; background: #f0f0ef; font-size: .85rem; font-weight: 600; line-height: 1.7; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 /* Store link on the same line as the project's stack chips */
 .resume-page > p.muted .icon-link { margin-left: 16px; }
+/* Key summary row: label | text side by side, so wrapped lines stay right of the bold label */
+.summary-row { display: flex; gap: .45em; }
+.summary-row > strong, .summary-row > span:nth-child(2) { flex: none; }
+/* Same label width on every row so the | separators line up (fits the longest label, 성능 최적화) */
+.summary-row > strong { width: 4.8em; }
+/* Site only: a line of room above each section bar */
+@media screen { .resume-page.heads-bar > h2 { margin-top: 34px; } }
+/* Nested list (e.g. Play Probie flow > details): one step in, not the browser default 40px */
+.resume-page li > ul { padding-left: 1.4em; }
+/* Education / certificate / activity: bold date, then a gap before the text */
+.resume-dated strong { margin-right: .9em; color: var(--strong); }

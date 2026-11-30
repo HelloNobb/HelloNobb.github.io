@@ -2,7 +2,7 @@
 layout: default
 title: Resume
 permalink: /resume/
-main_class: resume-page heads-bar  # 종이 폭(A4) + 촘촘한 간격 + 회색 띠 섹션 제목 (style.css .resume-page)
+main_class: resume-page heads-bar  # 작은 글씨 + 촘촘한 간격 + 회색 띠 섹션 제목 (style.css .resume-page)
 ---
 
 <div class="page-head">
@@ -35,9 +35,10 @@ main_class: resume-page heads-bar  # 종이 폭(A4) + 촘촘한 간격 + 회색 
 ## 핵심 요약
 
 {% capture turtlick_url %}{{ '/lab/turtlick/' | absolute_url }}{% endcapture %}
-- **성능 최적화** \| Turtle (Unity): 물고기 500마리 과부하 조건에서 Profiler로 물리 연산 병목(37ms, 프레임의 약 70%)을 찾아 제거. 프레임 시간 54.47ms → 12.33ms (약 18 → 81 FPS, 에디터 측정)
-- **출시 경험** \| Computer Escape: 8인 팀 팀장으로 2개월 만에 Google Play 출시.<br>직접 만든 로비 이동 코드가 팀원 화면 18개에서 재사용됨
-- **AI 협업** \| Turtlick: 직접 쓴 Turtle 기획서로 AI와 다시 만든 웹 완성작 (스토리·보스·저장).<br>바로 플레이: {% include link.html url=turtlick_url label="hellonobb.github.io/lab/turtlick" icon="play" %}
+{% comment %}Each row: bold label | text. Wrapped lines stay right of the label (style.css .summary-row).{% endcomment %}
+- <span class="summary-row"><strong>성능 최적화</strong><span>|</span><span>Turtle (Unity): 물고기 500마리 과부하에서 Profiler로 물리 연산 병목(프레임의 약 70%)을 찾아 제거.<br>프레임 시간 54.47ms → 12.33ms (약 18 → 81 FPS, 에디터 측정)</span></span>
+- <span class="summary-row"><strong>출시 경험</strong><span>|</span><span>Computer Escape: 8인 팀 팀장으로 2개월 만에 Google Play 출시.<br>직접 만든 로비 이동 코드가 팀원 화면 18개에서 재사용됨</span></span>
+- <span class="summary-row"><strong>AI 협업</strong><span>|</span><span>Turtlick: 직접 쓴 Turtle 기획서로 AI와 다시 만든 웹 완성작 (스토리·보스·저장).<br>바로 플레이: {% include link.html url=turtlick_url label="hellonobb.github.io/lab/turtlick" icon="play" %}</span></span>
 {: .resume-summary}
 
 ## 프로젝트
@@ -92,10 +93,9 @@ main_class: resume-page heads-bar  # 종이 폭(A4) + 촘촘한 간격 + 회색 
 
 #### 구현 및 성과
 
-게임 생성 → 설문 설계 → 설문 진행 (End-to-End)
-
-- FastAPI에서 LLM 평가 호출을 asyncio로 병렬 처리해 응답 시간 50% 단축
-- LLM 응답 대기 중 이탈을 막기 위해 FastAPI → Spring Boot → React로 이어지는 3단 SSE 스트리밍 구조 설계
+- 게임 생성 → 설문 설계 → 설문 진행 (End-to-End)
+  - FastAPI에서 LLM 평가 호출을 asyncio로 병렬 처리해 응답 시간 50% 단축
+  - LLM 응답 대기 중 이탈을 막기 위해 FastAPI → Spring Boot → React로 이어지는 3단 SSE 스트리밍 구조 설계
 
 ## 기술 스택
 
@@ -107,14 +107,17 @@ main_class: resume-page heads-bar  # 종이 폭(A4) + 촘촘한 간격 + 회색 
 
 ## 학력
 
-- 2027-08 동덕여자대학교 컴퓨터학과 (졸업 예정 / 2027년 1월부터 풀근무 가능)
-- 2026-01 크래프톤 부트캠프 정글 11기 (수료)
+- **2027-08** 동덕여자대학교 컴퓨터학과 (졸업 예정 / 2027년 1월부터 풀근무 가능)
+- **2026-01** 크래프톤 부트캠프 정글 11기 (수료)
+{: .resume-dated}
 
 ## 자격증
 
-- 2026-09 정보처리기사
+- **2026-09** 정보처리기사
+{: .resume-dated}
 
 ## 활동
 
-- 2024-01 ~ 2025-01 교내 게임개발 동아리 NPC - 임원, 재학생 대상 게임 해커톤 운영
-- 2024-07 WASD 게임잼 참가 - 처음 만난 4인 팀에서 기획 담당
+- **2024-01 ~ 2025-01** 교내 게임개발 동아리 NPC - 임원, 재학생 대상 게임 해커톤 운영
+- **2024-07** WASD 게임잼 참가 - 처음 만난 4인 팀에서 기획 담당
+{: .resume-dated}
