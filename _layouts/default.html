@@ -36,7 +36,7 @@
       {% endif %}
     </header>
 
-    <main>
+    <main{% if page.main_class %} class="{{ page.main_class }}"{% endif %}>
       {{ content }}
     </main>
 

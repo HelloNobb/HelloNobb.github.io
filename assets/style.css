@@ -195,13 +195,13 @@ main > p.muted { margin: 0 0 8px; }
 /* Print (resume.pdf is generated from /resume/ with these rules) */
 @media print {
   li, p { break-inside: avoid; }
-  @page { margin: 14mm 16mm; }
+  @page { margin: 12mm 16mm; }
   body { font-size: 10.5pt; line-height: 1.6; background: #fff; }
   .wrap { max-width: none; padding: 0; }
   .site-header, footer, .button, main > h1, .page-head { display: none; }
   .resume-head { margin-top: 0; }
   .resume-head { column-gap: 20px; }
-  .resume-head .slogan { padding-left: 28px; font-size: 9pt; }
+  .resume-head .slogan { padding: 0 28px; font-size: 9pt; }
   .resume-portfolio { margin-left: 28px; }
   .resume-head .slogan::before, .resume-head .slogan::after { font-size: 2.2rem; }
   .resume-head .contact { white-space: nowrap; }
@@ -315,3 +315,29 @@ main > ul .chips { margin-left: 8px; }
   .lab-row { grid-auto-columns: 75%; gap: 16px; }
   .lab-home { margin-top: 56px; }
 }
+
+/* Resume page: paper width on screen too (A4 minus 16mm side margins) and tighter spacing, so the PDF fits about 2 pages */
+.resume-page { max-width: 178mm; font-size: .94em; line-height: 1.6; }
+.resume-page > h2 { margin: 18px 0 6px; padding-top: 10px; font-size: 1.15rem; }
+.resume-page > h3 { margin: 16px 0 0; font-size: 1.1rem; }
+.resume-page > h3 + p { margin: 0; }
+.resume-page > h4 { margin: 6px 0 0; }
+.resume-page ul { margin: 2px 0; }
+.resume-page .chip { line-height: 1.4; }
+.resume-page li .chips { vertical-align: baseline; }
+@media print { .resume-page { max-width: none; } }
+
+/* Resume slogan: fits its text, quote marks on both sides at the middle of the lines */
+.resume-head .slogan { display: inline-block; padding: 0 34px; }
+.resume-head .slogan::before, .resume-head .slogan::after { position: absolute; top: 50%; margin: 0; line-height: 1; transform: translateY(-35%); vertical-align: baseline; }
+.resume-head .slogan::before { left: 0; }
+.resume-head .slogan::after { right: 0; }
+/* Resume key summary: same breathing room as a project's title block and its list */
+.resume-page .resume-summary { margin-top: 10px; }
+.resume-summary li + li { margin-top: 6px; }
+/* Resume section titles as a light gray bar (main_class "resume-page heads-bar"), content indented to the bar's text */
+.resume-page.heads-bar { padding-left: 12px; }
+.resume-page.heads-bar > h2, .resume-page.heads-bar > .resume-head, .resume-page.heads-bar > .page-head { margin-left: -12px; }
+.resume-page.heads-bar > h2 { margin-top: 12px; margin-bottom: 6px; padding: 1px 12px; border: 0; border-radius: 4px; background: #f0f0ef; font-size: .85rem; font-weight: 600; line-height: 1.7; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* Store link on the same line as the project's stack chips */
+.resume-page > p.muted .icon-link { margin-left: 16px; }

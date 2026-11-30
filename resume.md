@@ -2,6 +2,7 @@
 layout: default
 title: Resume
 permalink: /resume/
+main_class: resume-page heads-bar  # 종이 폭(A4) + 촘촘한 간격 + 회색 띠 섹션 제목 (style.css .resume-page)
 ---
 
 <div class="page-head">
@@ -15,7 +16,7 @@ permalink: /resume/
   {% if me.photo %}<img class="resume-photo" src="{{ me.photo | relative_url }}" alt="증명사진">{% endif %}
   <div>
     <h2>{{ site.title }}</h2>
-    <blockquote class="slogan">{{ site.slogan | strip | newline_to_br }}</blockquote>
+    <blockquote class="slogan">{{ site.slogan | strip | replace_first: ", ", ",<br>" | newline_to_br }}</blockquote>
     {% capture portfolio_url %}{{ '/portfolio/' | absolute_url }}{% endcapture %}
     <p class="resume-portfolio">{% include link.html url=portfolio_url label="포트폴리오: hellonobb.github.io/portfolio" icon="link" %}</p>
   </div>
@@ -30,6 +31,14 @@ permalink: /resume/
 </div>
 
 {% comment %}이력서용 프로젝트 문구. 포트폴리오(_projects/)와 별개로 관리한다.{% endcomment %}
+
+## 핵심 요약
+
+{% capture turtlick_url %}{{ '/lab/turtlick/' | absolute_url }}{% endcapture %}
+- **성능 최적화** \| Turtle (Unity): 물고기 500마리 과부하 조건에서 Profiler로 물리 연산 병목(37ms, 프레임의 약 70%)을 찾아 제거. 프레임 시간 54.47ms → 12.33ms (약 18 → 81 FPS, 에디터 측정)
+- **출시 경험** \| Computer Escape: 8인 팀 팀장으로 2개월 만에 Google Play 출시.<br>직접 만든 로비 이동 코드가 팀원 화면 18개에서 재사용됨
+- **AI 협업** \| Turtlick: 직접 쓴 Turtle 기획서로 AI와 다시 만든 웹 완성작 (스토리·보스·저장).<br>바로 플레이: {% include link.html url=turtlick_url label="hellonobb.github.io/lab/turtlick" icon="play" %}
+{: .resume-summary}
 
 ## 프로젝트
 
@@ -69,9 +78,7 @@ permalink: /resume/
 
 **“컴퓨터 속에 갇힌 주인공이 미니게임과 퍼즐을 풀어 탈출하는 모바일 방탈출 어드벤처 게임”**
 
-<p class="muted">8인 · 팀장, 기획 리드, 클라이언트 개발 | 2023.09 (2개월) {% include chips.html list="Lua|Solar2D (Corona SDK)" %}</p>
-
-{% include link.html url="https://play.google.com/store/apps/details?id=com.solar2d.app.Computer_Escape&hl=ko" label="Google Play" icon="googleplay" %}
+<p class="muted">8인 · 팀장, 기획 리드, 클라이언트 개발 | 2023.09 (2개월) {% include chips.html list="Lua|Solar2D (Corona SDK)" %}{% include link.html url="https://play.google.com/store/apps/details?id=com.solar2d.app.Computer_Escape&hl=ko" label="Google Play" icon="googleplay" %}</p>
 
 #### 구현 및 성과
 
