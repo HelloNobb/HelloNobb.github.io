@@ -147,7 +147,10 @@ main > h2 { margin-top: 48px; font-weight: 500; }
 .highlights { padding-left: 1.2em; margin: 0 0 16px; }
 /* Detail section titles (개요, 핵심 성과...): light gray bar like the resume, bar text lined up with the body text */
 .project-body > h2, .project-detail > h2, .project-detail .content h2 { margin: 56px 0 16px -12px; padding: 3px 12px; border: 0; border-radius: 4px; background: #f0f0ef; font-size: 1rem; font-weight: 600; line-height: 1.7; }
-.content h3 { margin: 48px 0 0; font-size: 1rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+/* Small group label (e.g. Play Probie BE / FE) with a thin rule running to the right */
+.content h3 { display: flex; align-items: center; gap: 14px; margin: 36px 0 0; font-size: 1rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.content h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.content h3 + h4 { margin-top: 18px; }
 .content h4 { margin: 36px 0 10px; font-size: 1.08rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--strong); }
 .content ul, .content ol { padding-left: 1.3em; }
 .content li > ul, .content li > ol { margin: 2px 0 6px; }
