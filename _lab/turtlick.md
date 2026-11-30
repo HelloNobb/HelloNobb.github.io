@@ -2,7 +2,7 @@
 title: "Turtlick"
 order: 1                        # 목록 순서 (작을수록 앞)
 cover: /assets/lab/turtlick/cover.jpg
-summary: "Unity로 개발하던 모바일 게임 'Turtle'을 같은 기획서로 AI가 만든 웹 버전"
+summary: "Unity로 개발하던 모바일 게임 'Turtle'을 같은 기획서로 AI가 만든 웹 완성작"
 play: https://hellonobb.github.io/T_PROTO/
 portrait: true                  # 세로 게임: 상세 페이지 플레이 화면을 세로로
 stack: ["HTML5 Canvas", "JavaScript"]
