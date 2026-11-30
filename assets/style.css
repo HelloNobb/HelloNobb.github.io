@@ -112,6 +112,10 @@ main > h2 { margin-top: 48px; font-weight: 500; }
 .meta { display: grid; grid-template-columns: max-content 1fr; gap: 2px 20px; margin: 0; }
 .meta dt { color: var(--muted); }
 .meta dd { margin: 0; color: var(--strong); }
+/* 기여: small muted label column, wrapped text stays right of its label */
+.meta .contribution { display: grid; grid-template-columns: max-content 1fr; gap: 0 12px; align-items: baseline; }
+.contribution-label { color: var(--muted); font-size: .88em; }
+.contribution-plain { grid-column: 1 / -1; }
 .project ul { padding-left: 1.2em; margin: 0; }
 .links { display: flex; flex-wrap: wrap; gap: 20px; }
 

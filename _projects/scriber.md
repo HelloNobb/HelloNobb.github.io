@@ -7,7 +7,10 @@ summary: "기획자가 쓴 대사를 Unity 게임이 코드 수정 없이 그대
 kind: "게임 기획 도구 (macOS 데스크톱 앱 + 웹 PWA)"
 period: "2026.06 ~ 10 (5개월)"
 team: "1인 (Claude Code와 협업)"
-role: "요구사항·데이터 구조·내보내기 규격 설계, 테스트, 배포 판단"
+role_short: "1인 · 설계·테스트"          # ABOUT 목록 전용 (role 없음)
+contribution:                   # 개요 "기여" (상세 페이지만): ["라벨", "내용"] 또는 그냥 문자열
+  - ["설계", "요구사항, 데이터 구조, 내보내기 규격"]
+  - ["검증", "기능별 테스트"]
 stack: ["React 19", "Vite 5", "Electron 42", "Supabase (Postgres JSONB, OAuth, RLS)", "PWA", "Vercel"]
 gallery:                         # 상세 페이지 상단 2열 이미지 (클릭 시 원본)
   - src: /assets/projects/scriber/cover.webp

@@ -15,7 +15,10 @@ highlights:
 kind: "크래프톤 정글 '나만무' 웹 프로젝트"
 period: "2025.12 ~ 2026.01 (5주)"
 team: "5인 (풀스택 / 기능별 전담)"
-role: "풀스택 개발 · 게임 생성 → 설문 설계 → 설문 진행 (End-to-End)"
+role: "풀스택 개발"
+contribution:                   # 개요 "기여" (상세 페이지만): ["라벨", "내용"] 또는 그냥 문자열
+  - "게임 생성 → 설문 설계 → AI 인터뷰 기능 전담"
+  - "React·Spring Boot·FastAPI 전 계층 구현 (LLM 평가 병렬화, SSE 중계)"
 stack_short: ["React", "Spring Boot", "FastAPI", "MariaDB", "LangGraph"]   # 목록 카드용 대표 스택 (뒤에 … 표시). 상세 페이지는 전체 stack
 stack:
   - "FE: React, TypeScript, Tailwind, Zustand"

@@ -29,7 +29,7 @@ layout: default
       <div>
         <h3>{{ p.title }} <span class="year">({{ p.date | date: "%Y" }})</span></h3>
         <p>{{ p.summary }}</p>
-        {% if p.role %}<p class="muted">{{ p.role }}</p>{% endif %}
+        {% assign list_role = p.role_short | default: p.role %}{% if list_role %}<p class="muted">{{ list_role }}</p>{% endif %}
       </div>
     </a>
     {% endfor %}

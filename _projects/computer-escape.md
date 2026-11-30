@@ -13,6 +13,9 @@ kind: "모바일 2D 게임"
 period: "2023.07 ~ 09"
 team: "8인 (개발 5)"
 role: "팀장 + 기획 리드 + 개발"
+contribution:                   # 개요 "기여" (상세 페이지만): ["라벨", "내용"] 또는 그냥 문자열
+  - ["기획", "소재·스토리·미니게임 대부분"]
+  - ["구현", "로비 이동 시스템(팀원 화면 18개에서 재사용), '장미 방' 전체"]
 stack: ["Solar2D (Corona SDK)", "Lua"]
 links:
   github: https://github.com/HelloNobb/Computer-Escape
