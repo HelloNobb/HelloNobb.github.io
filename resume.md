@@ -21,7 +21,7 @@ main_class: resume-page heads-bar  # 작은 글씨 + 촘촘한 간격 + 회색 �
     <p class="resume-portfolio">{% include link.html url=portfolio_url label="포트폴리오: hellonobb.github.io/portfolio" icon="link" %}</p>
   </div>
   <ul class="contact">
-    {% if me.birth %}<li>{% include icon.html name="calendar" %}<span>생년월일:</span> {{ me.birth }}</li>{% endif %}
+    {% if me.birth %}<li>{% include icon.html name="calendar" %}<span>생년월일:</span> {{ me.birth | replace: "-", "." }}</li>{% endif %}
     {% if me.phone %}<li>{% include icon.html name="phone" %}<span>전화:</span> {{ me.phone }}</li>{% endif %}
     {% capture mailto %}mailto:{{ site.email }}{% endcapture %}
     <li>{% include icon.html name="mail" %}<span>메일:</span> <a href="{{ mailto }}">{{ site.email }}</a></li>
@@ -107,17 +107,23 @@ main_class: resume-page heads-bar  # 작은 글씨 + 촘촘한 간격 + 회색 �
 
 ## 학력
 
-- **2027-08** 동덕여자대학교 컴퓨터학과 (졸업 예정 / 2027년 1월부터 풀근무 가능)
-- **2026-01** 크래프톤 부트캠프 정글 11기 (수료)
+- **2027.08** 동덕여자대학교 컴퓨터학과 (졸업 예정 / 2027.01부터 풀타임 근무 가능)
+- **2026.01** 크래프톤 부트캠프 정글 11기 (수료)
+  - C로 교육용 운영체제 Pintos의 시스템 콜과 가상 메모리 관리 기능 구현
+  - 5인 팀에서 게임 플레이테스트 플랫폼 Play Probie의 설문 설계와 AI 인터뷰 기능 개발
 {: .resume-dated}
 
 ## 자격증
 
-- **2026-09** 정보처리기사
+- **2026.09** 정보처리기사
 {: .resume-dated}
 
 ## 활동
 
-- **2024-01 ~ 2025-01** 교내 게임개발 동아리 NPC - 임원, 재학생 대상 게임 해커톤 운영
-- **2024-07** WASD 게임잼 참가 - 처음 만난 4인 팀에서 기획 담당
+- **2026.12** <span>제3회 JDC 게임잼 (2인 팀 · 기획 및 개발) &#39;[무우당]({{ '/projects/muudang/' | absolute_url }})&#39;</span>
+  - 유령이 물건에 남은 기억을 읽고 무당에게 전할 단서를 고르는 2D 추리 게임
+- **2024.07** 마이미WASD 게임잼 (4인 팀 · 기획) &#39;Kiss me&#39;
+  - 체스판에서 거대한 입술의 공격을 피하며 스탬프 3개로 화살표를 만들어 그 방향으로 반격하는 규칙 설계
+- **2024.01<span class="date-end">~ 2025.01</span>** 교내 게임개발 동아리 NPC 임원
+  - 재학생 대상 게임 해커톤 운영
 {: .resume-dated}

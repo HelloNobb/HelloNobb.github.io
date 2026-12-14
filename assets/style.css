@@ -51,7 +51,6 @@ pre, table { display: block; overflow-x: auto; }
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: .02em;
-  text-transform: uppercase;
   color: var(--strong);
   border: 0;
 }
@@ -353,8 +352,36 @@ main > ul .chips { margin-left: 8px; }
 @media screen { .resume-page.heads-bar > h2 { margin-top: 34px; } }
 /* Nested list (e.g. Play Probie flow > details): one step in, not the browser default 40px */
 .resume-page li > ul { padding-left: 1.4em; }
-/* Education / certificate / activity: bold date, then a gap before the text */
-.resume-dated strong { margin-right: .9em; color: var(--strong); }
+/* Keep descriptions under the title even when the date is a range. */
+.resume-dated > li {
+  display: grid;
+  grid-template-columns: minmax(4.2em, max-content) minmax(0, 1fr);
+  column-gap: 1.1em;
+  position: relative;
+}
+.resume-dated > li::before { content: "•"; position: absolute; left: -1.15em; }
+.resume-dated > li > strong { color: var(--strong); }
+.resume-dated > li > ul {
+  grid-column: 2;
+  padding-left: 0;
+  list-style: none;
+  font-size: calc(.88em - 1px);
+  color: #626262;
+}
+.resume-dated ul > li:not(:only-child) { position: relative; }
+.resume-dated ul > li:not(:only-child)::before { content: "-"; position: absolute; left: -.85em; }
+.resume-dated > li > strong:has(.date-end) { grid-row: 1 / span 2; }
+.resume-dated .date-end {
+  display: block;
+  margin-top: 2px;
+  font-size: .82em;
+  font-weight: 500;
+  color: #626262;
+  white-space: nowrap;
+}
+@media screen and (max-width: 480px) {
+  .resume-dated > li { grid-template-columns: 5.2em minmax(0, 1fr); }
+}
 
 /* Project detail: small media column on the left, text on the right */
 .with-media { display: grid; grid-template-columns: 140px 1fr; gap: 40px; align-items: start; }

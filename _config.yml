@@ -1,7 +1,7 @@
 # 사이트 기본 정보 — [대괄호] 부분을 실제 내용으로 바꾸세요.
 title: "김현지"
 url: "https://hellonobb.github.io"   # 이력서 PDF의 포트폴리오 링크 등 절대 주소에 사용
-role: "Game Programmer"
+role: "Game Developer"
 slogan: |                       # 줄바꿈이 그대로 표시됩니다
   만드는 즐거움에서 출발해, 원리를 이해하고 결과에 책임지는 게임 개발자입니다.
 about: |                        # ABOUT 슬로건 아래 작은 소개글. 줄바꿈이 그대로 표시됩니다
